@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6ebf2">
+<title>Clickwheel · Spotify player</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-256.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+<header><strong><i></i>Clickwheel</strong><nav><button id="help">Controls</button><button id="install">Install app</button></nav></header>
+<main>
+<section id="player" aria-label="Clickwheel music player">
+ <div id="lcd" title="Double-click for compact view">
+  <div id="status"><span id="symbol"></span><b id="heading">Spotify</b><span id="power"></span></div>
+  <div id="song" hidden>
+   <div id="art"><img alt="" id="cover" hidden></div>
+   <div id="metadata" aria-live="polite"><b id="title"></b><span id="artist"></span><span id="album"></span></div>
+   <input id="bar" aria-label="Track position" type="range" min="0" max="1000" value="0">
+   <div id="timing"><span id="elapsed"></span><span id="remaining"></span></div>
+  </div>
+  <button id="empty"><strong>Connecting…</strong><small>Checking Spotify Desktop</small></button>
+  <div id="menu" hidden>
+   <button id="back">Now Playing</button>
+   <button id="launch">Open Spotify</button>
+   <button id="finish">Graphite finish</button>
+   <button id="mini">Compact view</button>
+   <button id="guide">Controls</button>
+  </div>
+ </div>
+ <div id="wheel" role="group" aria-label="Click wheel">
+  <button id="top" aria-label="Menu"></button><button id="left" aria-label="Previous track"></button>
+  <button id="right" aria-label="Next track"></button><button id="bottom" aria-label="Play or pause"></button>
+  <button id="center" aria-label="Toggle seeking"><b id="value"></b><span id="mode"></span></button>
+  <div id="ring"></div><div id="thumb" hidden></div>
+ </div>
+</section>
+</main>
+<footer><button id="silver" aria-label="Silver finish"></button><button id="graphite" aria-label="Graphite finish"></button></footer>
+<dialog><button id="close" aria-label="Close">×</button><h2></h2><div id="details"></div></dialog>
+<script src="app.js" defer></script>
+</html>

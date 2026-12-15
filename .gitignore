@@ -1,0 +1,12 @@
+.build/
+Clickwheel.app/
+.clickwheel-settings.json
+.DS_Store
+Windows/bin/
+Windows/obj/
+.vs/
+*.user
+*.suo
+.env*
+releases/
+Clickwheel-*.zip
