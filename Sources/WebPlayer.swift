@@ -4,7 +4,12 @@ import Network
 // One short HTTP request per connection. Only the bundled files and the
 // current player's small set of commands are available.
 final class WebPlayer {
-    private static let host = "127.0.0.1:18765"
+    #if STUDIO
+    private static let port: NWEndpoint.Port = 18766
+    #else
+    private static let port: NWEndpoint.Port = 18765
+    #endif
+    private static let host = "127.0.0.1:\(port.rawValue)"
     private var listener: NWListener?
     private var secret = ""
     private weak var player: PlayerView?
@@ -15,7 +20,7 @@ final class WebPlayer {
         self.player = player
         if running { show(); return }
         let params = NWParameters.tcp
-        params.requiredLocalEndpoint = .hostPort(host:"127.0.0.1",port:18765)
+        params.requiredLocalEndpoint = .hostPort(host:"127.0.0.1",port:Self.port)
         params.acceptLocalOnly = true
         params.allowLocalEndpointReuse = true
         do {
@@ -36,15 +41,39 @@ final class WebPlayer {
     }
 
     private func show() {
+        #if STUDIO
+        if CommandLine.arguments.contains("--check") {
+            Task {
+                for path in ["/","/three.js","/studio.js","/state"] {
+                    var request = URLRequest(url:URL(string:"http://"+Self.host+path)!)
+                    if path == "/state" {
+                        request.httpMethod = "POST"
+                        request.setValue("http://"+Self.host,forHTTPHeaderField:"Origin")
+                        request.setValue(secret,forHTTPHeaderField:"X-Clickwheel")
+                    }
+                    guard let (data,response) = try? await URLSession.shared.data(for:request),
+                          (response as? HTTPURLResponse)?.statusCode == 200, !data.isEmpty else { exit(1) }
+                    print("Passed",path)
+                }
+                exit(0)
+            }
+            return
+        }
+        #endif
         if let url = URL(string:"http://\(Self.host)/#\(secret)") { NSWorkspace.shared.open(url) }
     }
 
     private func failure(_ error: Error) {
         stop()
+        #if STUDIO
+        print("Unable to open port 18766. Close the other Studio window and try again.",error)
+        exit(1)
+        #else
         let alert = NSAlert()
         alert.messageText = "Couldn’t start the web player"
-        alert.informativeText = "Clickwheel needs local port 18765. \(error.localizedDescription)"
+        alert.informativeText = "Clickwheel needs local port \(Self.port.rawValue). \(error.localizedDescription)"
         alert.runModal()
+        #endif
     }
 
     func stop() {
@@ -105,7 +134,7 @@ final class WebPlayer {
         guard headers["host"] == Self.host, headers["transfer-encoding"] == nil,
               (headers["content-length"] ?? "0") == "0" else { return blocked }
         let path = first[1]
-        let files = ["/":"text/html; charset=utf-8", "/app.js":"text/javascript", "/app.css":"text/css",
+        let files = ["/three.js":"text/javascript", "/studio.js":"text/javascript", "/":"text/html; charset=utf-8", "/app.js":"text/javascript", "/app.css":"text/css",
                      "/icon.png":"image/png", "/icon-256.png":"image/png","/silver.png":"image/png",
                      "/graphite.png":"image/png", "/app.webmanifest":"application/manifest+json"]
         if first[0] == "GET", let mime = files[path],

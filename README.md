@@ -6,6 +6,18 @@ A click-wheel controller for Spotify Desktop. See the current cover, track and t
 
 **Start with Spotify Desktop.** Sign in to your own account and play a song on this computer. Clickwheel uses that session. You never enter a Spotify password, developer key or client ID into Clickwheel. Spotify keeps playing the audio.
 
+## Open the 3D player
+
+Open [index.html](index.html) in a browser on Mac or Windows to try the offline demo. You can also serve the repository root with any static web server. Drag the case to rotate it, scroll to zoom, and click or turn the wheel to play and control the demo tracks.
+
+| What you want | Mac | Windows |
+| --- | --- | --- |
+| Offline 3D demo | Open `index.html` | Open `index.html` |
+| Live Spotify in 3D | Run `start-3d.command` | Use the Windows browser player for live Spotify |
+| Live Spotify desktop controls | Run `start-mac.command` | Run `start-windows.cmd` to open the browser player |
+
+For live controls, sign in to Spotify Desktop and play a track on the same computer. Follow the setup steps below for your platform.
+
 ## Quick start
 
 Already cloned the repository? Open its folder and go straight to your platform below. Otherwise, run these commands.
@@ -42,6 +54,14 @@ Extract the whole archive into a writable folder. Use only builds you trust.
 | Clickwheel-Windows-x64.zip | Clickwheel.exe on 64-bit Windows 10 version 2004+ or Windows 11 | A terminal opens and launches the player in your default browser. Keep the terminal open. |
 
 Local builds are not notarized or publisher-signed for public distribution. If your operating system blocks a downloaded build, use the source instructions below. Windows support is experimental. The Windows project has been cross-compiled on a Mac and needs playback testing on Windows hardware.
+
+## Clickwheel: The iPod in 2026
+
+For live 3D controls on macOS, play a track in Spotify Desktop and double-click **start-3d.command**. It uses the Mac build tools above and Python 3 to prepare a separate local helper on port 18766. Keep Terminal open. Allow Spotify control if macOS asks. The floating app can stay closed. Press Control-C in Terminal to stop the helper.
+
+Drag the metal case to rotate, scroll to zoom, and click Front or Back to snap into view. Turn the wheel to set volume, or press the center first to seek. Release to send the change. The top edge switch locks the controls.
+
+Opening **index.html** directly runs an offline demo with synthesized music. It does not send commands to Spotify.
 
 ## Controls
 
